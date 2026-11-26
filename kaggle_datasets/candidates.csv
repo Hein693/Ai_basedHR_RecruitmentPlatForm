@@ -1,0 +1,93 @@
+id,job_id,full_name,email,phone,university_id,degree,graduation_year,raw_resume_text,resume_file_path,extracted_skills,university_score,skill_match_score,total_fit_score,status,created_at
+1,1,Htet Naing Win (AI Spec),htet.naing.win@gmail.com,9 791 234567,3,Bachelor's Degree (General),2024,"Htet Naing Win
+Email: htet.naing.win@gmail.com
+Phone: +95 9 791 234567
+Location: Yangon, Myanmar
+Education:
+Bachelor of Computer Science (Honors)
+University of Information Technology (UIT)
+Graduation Year: 2024
+
+Professional Summary:
+Passionate AI & Machine Learning engineer with 3 years of hands-on experience developing deep learning models, natural language processing pipelines, and computer vision systems. Skilled in deploying transformer models and predictive algorithms in containerized environments.
+
+Technical Skills:
+- Programming Languages: Python, C++, SQL / MySQL
+- AI & Deep Learning Frameworks: PyTorch, TensorFlow, Scikit-Learn, Pandas / NumPy
+- Specializations: Natural Language Processing, Computer Vision, Machine Learning, Feature Engineering, Large Language Models
+- DevOps & Tools: Docker, Git / CI/CD, FastAPI, REST APIs
+
+Projects & Experience:
+1. Medical Document Analysis (NLP):
+Developed a BERT-based entity extraction model for healthcare records achieving 92% F1 score using PyTorch and FastAPI.
+2. Real-Time Object Tracking:
+Built an edge-compatible computer vision model using YOLO and OpenCV for traffic flow analysis.",,"[""Computer Vision"", ""Deep Learning"", ""Docker"", ""FastAPI"", ""Feature Engineering"", ""Git / CI/CD"", ""Large Language Models"", ""Machine Learning"", ""Natural Language Processing"", ""Pandas / NumPy"", ""PyTorch"", ""Python"", ""REST APIs"", ""SQL / MySQL"", ""Scikit-Learn"", ""TensorFlow""]",98.3,83.12,79.35,Screened,2026-10-11 14:33:31
+2,2,Min Thu Aung (IoT Spec),min.thu.aung@outlook.com,9 420 889911,2,Bachelor of Engineering,2024,"Min Thu Aung
+Email: min.thu.aung@outlook.com
+Phone: +95 9 420 889911
+Location: Yangon, Myanmar
+Education:
+Bachelor of Engineering (Electronics and Communications)
+Yangon Technological University (YTU)
+Graduation Year: 2023
+
+Professional Summary:
+Hardware and Embedded Systems Developer with 2.5 years of industry experience in microcontroller firmware development, telemetry sensor integration, and industrial IoT protocols. Strong background in circuit analysis, PCB schematics, and robotics.
+
+Technical Skills:
+- Languages: Embedded C/C++, Python, Assembly
+- Hardware & Embedded: Microcontrollers (STM32/ESP32), ARM Architecture, PCB Design, Oscilloscope & Debugging, Circuit Analysis
+- IoT & Robotics: IoT Protocols (MQTT/CoAP), Sensor Interfacing, BLE / Zigbee, Raspberry Pi, ROS / Robotics, Edge Computing
+- Protocols & Standards: I2C, SPI, UART, CAN Bus
+
+Work Experience:
+Embedded Hardware Engineer (Smart Grid Systems):
+- Architected firmware for low-power smart electric meters using STM32 and FreeRTOS.
+- Implemented encrypted MQTT communication over NB-IoT and cellular modems with 99.9% packet delivery rate.
+- Designed 4-layer PCB in KiCad and performed signal integrity testing with high-speed digital oscilloscopes.",,"[""ARM Architecture"", ""BLE / Zigbee"", ""Circuit Analysis"", ""Edge Computing"", ""Embedded C/C++"", ""IoT Protocols (MQTT/CoAP)"", ""Microcontrollers (STM32/ESP32)"", ""Oscilloscope & Debugging"", ""PCB Design"", ""Python"", ""ROS / Robotics"", ""Raspberry Pi"", ""Sensor Interfacing""]",96.6,81.54,78.7,Screened,2026-10-11 14:33:31
+3,3,Su Latt Htun (FullStack),su.latt.htun@techmail.io,9 951 667788,5,Bachelor's Degree (General),2024,"Su Latt Htun
+Email: su.latt.htun@techmail.io
+Phone: +95 9 951 667788
+Location: Yangon, Myanmar
+Education:
+Bachelor of Computer Science (Software Engineering)
+University of Computer Studies, Yangon (UCSY)
+Graduation Year: 2024
+
+Professional Summary:
+Full-stack software developer with 2.5 years of experience building modern web applications, RESTful microservices, and reactive user interfaces. Skilled in JavaScript, TypeScript, Python backend services, and relational databases.
+
+Technical Skills:
+- Languages: JavaScript, TypeScript, Python, SQL / MySQL
+- Frontend Frameworks: React, HTML/CSS, TailwindCSS, Next.js
+- Backend & APIs: Node.js, Flask, FastAPI, REST APIs, GraphQL
+- Database & Cloud: PostgreSQL, MySQL, Docker, Git / CI/CD, AWS / Cloud
+
+Experience:
+Full Stack Developer at NexaTech:
+- Developed customer portal using React and TypeScript, improving page load performance by 40%.
+- Designed authenticated RESTful microservices in Python Flask with MySQL connection pooling.
+- Configured automated CI/CD deployment pipelines using Docker containers on AWS.",,"[""AWS / Cloud"", ""Docker"", ""FastAPI"", ""Flask"", ""Git / CI/CD"", ""GraphQL"", ""JavaScript"", ""Node.js"", ""PostgreSQL"", ""Python"", ""REST APIs"", ""React"", ""SQL / MySQL"", ""TypeScript""]",96.6,87.14,81.47,Screened,2026-10-11 14:33:31
+4,3,Integration Test Candidate,su.latt.htun@techmail.io,9 951 667788,5,Bachelor's Degree (General),2024,"Su Latt Htun
+Email: su.latt.htun@techmail.io
+Phone: +95 9 951 667788
+Location: Yangon, Myanmar
+Education:
+Bachelor of Computer Science (Software Engineering)
+University of Computer Studies, Yangon (UCSY)
+Graduation Year: 2024
+
+Professional Summary:
+Full-stack software developer with 2.5 years of experience building modern web applications, RESTful microservices, and reactive user interfaces. Skilled in JavaScript, TypeScript, Python backend services, and relational databases.
+
+Technical Skills:
+- Languages: JavaScript, TypeScript, Python, SQL / MySQL
+- Frontend Frameworks: React, HTML/CSS, TailwindCSS, Next.js
+- Backend & APIs: Node.js, Flask, FastAPI, REST APIs, GraphQL
+- Database & Cloud: PostgreSQL, MySQL, Docker, Git / CI/CD, AWS / Cloud
+
+Experience:
+Full Stack Developer at NexaTech:
+- Developed customer portal using React and TypeScript, improving page load performance by 40%.
+- Designed authenticated RESTful microservices in Python Flask with MySQL connection pooling.
+- Configured automated CI/CD deployment pipelines using Docker containers on AWS.",,"[""AWS / Cloud"", ""Docker"", ""FastAPI"", ""Flask"", ""Git / CI/CD"", ""GraphQL"", ""JavaScript"", ""Node.js"", ""PostgreSQL"", ""Python"", ""REST APIs"", ""React"", ""SQL / MySQL"", ""TypeScript""]",96.6,87.14,81.47,Interview,2026-10-12 08:09:31

@@ -1,0 +1,23 @@
+Htet Naing Win
+Email: htet.naing.win@gmail.com
+Phone: +95 9 791 234567
+Location: Yangon, Myanmar
+Education:
+Bachelor of Computer Science (Honors)
+University of Information Technology (UIT)
+Graduation Year: 2024
+
+Professional Summary:
+Passionate AI & Machine Learning engineer with 3 years of hands-on experience developing deep learning models, natural language processing pipelines, and computer vision systems. Skilled in deploying transformer models and predictive algorithms in containerized environments.
+
+Technical Skills:
+- Programming Languages: Python, C++, SQL / MySQL
+- AI & Deep Learning Frameworks: PyTorch, TensorFlow, Scikit-Learn, Pandas / NumPy
+- Specializations: Natural Language Processing, Computer Vision, Machine Learning, Feature Engineering, Large Language Models
+- DevOps & Tools: Docker, Git / CI/CD, FastAPI, REST APIs
+
+Projects & Experience:
+1. Medical Document Analysis (NLP):
+Developed a BERT-based entity extraction model for healthcare records achieving 92% F1 score using PyTorch and FastAPI.
+2. Real-Time Object Tracking:
+Built an edge-compatible computer vision model using YOLO and OpenCV for traffic flow analysis.

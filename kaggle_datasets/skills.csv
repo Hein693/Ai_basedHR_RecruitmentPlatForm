@@ -1,0 +1,49 @@
+id,skill_name,category
+1,Python,Software
+2,JavaScript,Software
+3,TypeScript,Software
+4,React,Software
+5,Node.js,Software
+6,Django,Software
+7,Flask,Software
+8,FastAPI,Software
+9,Java,Software
+10,Spring Boot,Software
+11,C#,Software
+12,.NET Core,Software
+13,SQL / MySQL,Software
+14,PostgreSQL,Software
+15,Docker,Software
+16,Kubernetes,Software
+17,AWS / Cloud,Software
+18,Git / CI/CD,Software
+19,REST APIs,Software
+20,GraphQL,Software
+21,Machine Learning,AI
+22,Deep Learning,AI
+23,PyTorch,AI
+24,TensorFlow,AI
+25,Scikit-Learn,AI
+26,Natural Language Processing,AI
+27,Computer Vision,AI
+28,Large Language Models,AI
+29,Pandas / NumPy,AI
+30,Data Mining,AI
+31,Feature Engineering,AI
+32,Embedded C/C++,Hardware
+33,ARM Architecture,Hardware
+34,PCB Design,Hardware
+35,FPGA / Verilog,Hardware
+36,Microcontrollers (STM32/ESP32),Hardware
+37,Circuit Analysis,Hardware
+38,Oscilloscope & Debugging,Hardware
+39,IoT Protocols (MQTT/CoAP),IoT
+40,Raspberry Pi,IoT
+41,ROS / Robotics,IoT
+42,Sensor Interfacing,IoT
+43,BLE / Zigbee,IoT
+44,Edge Computing,IoT
+45,Project Management,Soft Skills
+46,Agile / Scrum,Soft Skills
+47,Technical Leadership,Soft Skills
+48,Client Communication,Soft Skills

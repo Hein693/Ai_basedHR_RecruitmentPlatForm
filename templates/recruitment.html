@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block title %}CV Screening & External Recruitment - Nexus AI{% endblock %}
+{% block page_title %}AI Resume Screening & Candidate Ranking{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <!-- Left: Job Openings Selector & Upload -->
+    <div class="col-12 col-lg-5">
+        <!-- Active Job Selector Card -->
+        <div class="card border-0 shadow-sm rounded-4 bg-white mb-4">
+            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0">
+                <h5 class="fw-bold mb-1"><i class="fa-solid fa-briefcase text-primary me-2"></i> Select Active Job Opening</h5>
+                <small class="text-muted">Target vacancy for resume parsing and fit scoring</small>
+            </div>
+            <div class="card-body p-4">
+                <form method="GET" action="{{ url_for('recruitment') }}" id="jobSelectForm">
+                    <select name="job_id" class="form-select form-select-lg mb-3" onchange="this.form.submit()">
+                        {% for j in jobs %}
+                            <option value="{{ j.id }}" {% if j.id == selected_job.id %}selected{% endif %}>
+                                {{ j.title }} ({{ j.department }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </form>
+
+                <div class="p-3 bg-light rounded-3 border">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                            {{ selected_job.target_discipline }}
+                        </span>
+                        <small class="text-muted"><i class="fa-solid fa-clock-rotate-left me-1"></i> Min {{ selected_job.min_experience }} yrs exp</small>
+                    </div>
+                    <div class="small fw-semibold text-secondary mb-1">Target Skills:</div>
+                    <div class="d-flex flex-wrap gap-1">
+                        {% for skill in selected_job.skills_list %}
+                            <span class="badge bg-white text-dark border small">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resume Upload Card -->
+        <div class="card border-0 shadow-sm rounded-4 bg-white">
+            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0">
+                <h5 class="fw-bold mb-1"><i class="fa-solid fa-cloud-arrow-up text-success me-2"></i> Upload Candidate Resumes</h5>
+                <small class="text-muted">Upload PDF, DOCX, or TXT for automatic NLP parsing</small>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ url_for('upload_resume') }}" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="job_id" value="{{ selected_job.id }}">
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Candidate Full Name (Optional - extracted automatically if blank)</label>
+                        <input type="text" name="candidate_name" class="form-control" placeholder="e.g. John Doe">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Select Resume File(s)</label>
+                        <input class="form-control" type="file" name="resume_file" accept=".pdf,.docx,.txt" required>
+                        <small class="text-muted" style="font-size: 0.75rem;">Supported formats: PDF, Microsoft Word (.docx), Plain Text (.txt)</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Or Paste Resume Text</label>
+                        <textarea name="resume_text" class="form-control" rows="4" placeholder="Paste resume raw text directly here if not uploading a file..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 py-2 fw-semibold shadow-sm">
+                        <i class="fa-solid fa-bolt me-1"></i> Parse & Screen Candidate with AI
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Candidate Leaderboard & Rankings -->
+    <div class="col-12 col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 bg-white h-100">
+            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2 d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-bold mb-1"><i class="fa-solid fa-trophy text-warning me-2"></i> Ranked Candidate Leaderboard</h5>
+                    <small class="text-muted">Ranked by Composite AI Fit Score (Skills + University Pedigree + Context)</small>
+                </div>
+                <span class="badge bg-primary rounded-pill px-3 py-2">{{ candidates|length }} Candidates</span>
+            </div>
+
+            <div class="card-body p-4 pt-2">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light small text-uppercase text-secondary">
+                            <tr>
+                                <th>Candidate & University</th>
+                                <th>University Rating</th>
+                                <th>Skill Match</th>
+                                <th>Total Fit</th>
+                                <th>Status</th>
+                                <th class="text-end">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cand in candidates %}
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-dark">{{ cand.full_name }}</div>
+                                    <small class="text-muted d-block"><i class="fa-solid fa-envelope me-1"></i> {{ cand.email }}</small>
+                                    <small class="text-primary"><i class="fa-solid fa-graduation-cap me-1"></i> {{ cand.university_name or 'Other' }}</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info-subtle text-info border border-info-subtle">
+                                        {{ cand.university_score }}%
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="fw-semibold text-secondary small">{{ cand.skill_match_score }}%</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="progress flex-grow-1" style="width: 70px; height: 8px;">
+                                            <div class="progress-bar {% if cand.total_fit_score >= 75 %}bg-success{% elif cand.total_fit_score >= 55 %}bg-primary{% else %}bg-warning{% endif %}" 
+                                                 style="width: {{ cand.total_fit_score }}%;"></div>
+                                        </div>
+                                        <span class="fw-bold text-dark small">{{ cand.total_fit_score }}%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <form action="{{ url_for('update_candidate_status', candidate_id=cand.id) }}" method="POST">
+                                        <select name="status" class="form-select form-select-sm py-0 px-2" onchange="this.form.submit()" style="font-size:0.75rem;">
+                                            <option value="Applied" {% if cand.status == 'Applied' %}selected{% endif %}>Applied</option>
+                                            <option value="Screened" {% if cand.status == 'Screened' %}selected{% endif %}>Screened</option>
+                                            <option value="Interview" {% if cand.status == 'Interview' %}selected{% endif %}>Interview</option>
+                                            <option value="Hired" {% if cand.status == 'Hired' %}selected{% endif %}>Hired</option>
+                                            <option value="Rejected" {% if cand.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                                        </select>
+                                    </form>
+                                </td>
+                                <td class="text-end">
+                                    <a href="{{ url_for('candidate_detail', candidate_id=cand.id) }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center py-5 text-muted">
+                                    <i class="fa-regular fa-folder-open fa-2x mb-2 d-block opacity-50"></i>
+                                    No candidate applications yet for this position.<br>
+                                    Upload resumes on the left to begin screening!
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

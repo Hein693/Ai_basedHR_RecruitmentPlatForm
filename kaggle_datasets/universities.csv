@@ -1,0 +1,12 @@
+id,university_name,city_state,reputation_tier,accreditation,created_at
+1,Technological University of Yangon,Yangon,Tier 1,Engineering Council Accredited,2026-10-11 14:21:43
+2,Yangon Technological University (YTU),Yangon,Tier 1,ISO 9001 / International ABET,2026-10-11 14:21:43
+3,University of Information Technology (UIT),Yangon,Tier 1,ASEAN University Network,2026-10-11 14:21:43
+4,Mandalay Technological University (MTU),Mandalay,Tier 1,National Engineering Board,2026-10-11 14:21:43
+5,"University of Computer Studies, Yangon (UCSY)",Yangon,Tier 1,Center of Excellence IT,2026-10-11 14:21:43
+6,"University of Computer Studies, Mandalay (UCSM)",Mandalay,Tier 2,Ministry of Science & Tech,2026-10-11 14:21:43
+7,Technological University of Thanlyin,Thanlyin,Tier 2,National Technical Board,2026-10-11 14:21:43
+8,Myanmar Institute of Information Technology (MIIT),Mandalay,Tier 1,India-Myanmar Partnership,2026-10-11 14:21:43
+9,West Yangon Technological University (WYTU),Yangon,Tier 2,Engineering Division Accredited,2026-10-11 14:21:43
+10,National Cyber University of Technology,Online/Regional,Tier 3,Distance Education Council,2026-10-11 14:21:43
+11,University of Technology (Yatanarpon Cyber City) - UTYCC,Pyin Oo Lwin,Tier 1,National Center of Excellence ICT,2026-10-11 16:05:07

@@ -1,0 +1,28 @@
+version: '3.8'
+
+# Lightweight zero-dependency Docker Compose running with local SQLite storage
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nexus_hr_sqlite
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRET_KEY=nexus-hr-ai-production-key-2026-secure
+      - DB_TYPE=sqlite
+      - SQLITE_PATH=/app/data/hr_recruitment.db
+      - SEED_DB=true
+      - GUNICORN_WORKERS=2
+      - GUNICORN_THREADS=4
+    volumes:
+      - sqlite_data:/app/data
+      - uploads_data:/app/uploads
+
+volumes:
+  sqlite_data:
+    driver: local
+  uploads_data:
+    driver: local

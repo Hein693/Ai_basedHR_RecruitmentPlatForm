@@ -1,0 +1,267 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Nexus AI HR{% endblock %}
+{% block page_title %}HR Intelligence Dashboard{% endblock %}
+
+{% block content %}
+<!-- Top Metrics Row -->
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card border-0 shadow-sm rounded-4 h-100 metric-card bg-white">
+            <div class="card-body p-4 d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted small fw-semibold text-uppercase">Internal Employees</span>
+                    <h2 class="fw-bold mb-0 mt-1 text-dark">{{ stats.total_employees }}</h2>
+                    <small class="text-success fw-medium"><i class="fa-solid fa-user-check me-1"></i> {{ stats.available_employees }} Available</small>
+                </div>
+                <div class="metric-icon bg-primary-subtle text-primary rounded-4 d-flex align-items-center justify-content-center">
+                    <i class="fa-solid fa-users fa-xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card border-0 shadow-sm rounded-4 h-100 metric-card bg-white">
+            <div class="card-body p-4 d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted small fw-semibold text-uppercase">Client Projects</span>
+                    <h2 class="fw-bold mb-0 mt-1 text-dark">{{ stats.total_projects }}</h2>
+                    <small class="text-primary fw-medium"><i class="fa-solid fa-spinner me-1"></i> {{ stats.pending_projects }} Awaiting Staffing</small>
+                </div>
+                <div class="metric-icon bg-info-subtle text-info rounded-4 d-flex align-items-center justify-content-center">
+                    <i class="fa-solid fa-diagram-project fa-xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card border-0 shadow-sm rounded-4 h-100 metric-card bg-white">
+            <div class="card-body p-4 d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted small fw-semibold text-uppercase">Open Positions</span>
+                    <h2 class="fw-bold mb-0 mt-1 text-dark">{{ stats.total_jobs }}</h2>
+                    <small class="text-secondary fw-medium"><i class="fa-solid fa-briefcase me-1"></i> Active Hiring</small>
+                </div>
+                <div class="metric-icon bg-warning-subtle text-warning rounded-4 d-flex align-items-center justify-content-center">
+                    <i class="fa-solid fa-bullhorn fa-xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card border-0 shadow-sm rounded-4 h-100 metric-card bg-white">
+            <div class="card-body p-4 d-flex align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted small fw-semibold text-uppercase">Resumes Evaluated</span>
+                    <h2 class="fw-bold mb-0 mt-1 text-dark">{{ stats.total_candidates }}</h2>
+                    <small class="text-success fw-medium"><i class="fa-solid fa-file-circle-check me-1"></i> AI Screened</small>
+                </div>
+                <div class="metric-icon bg-success-subtle text-success rounded-4 d-flex align-items-center justify-content-center">
+                    <i class="fa-solid fa-file-lines fa-xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Action Shortcuts -->
+<div class="row g-3 mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-primary text-white p-4">
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                <div>
+                    <h5 class="fw-bold mb-1"><i class="fa-solid fa-wand-magic-sparkles me-2"></i> AI-Driven HR Operations</h5>
+                    <p class="mb-0 text-white-50 small">Allocate optimal project teams or run AI parsing on incoming candidate CVs instantly.</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ url_for('projects') }}" class="btn btn-light fw-semibold text-primary shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass-chart me-1"></i> Match Employees to Projects
+                    </a>
+                    <a href="{{ url_for('recruitment') }}" class="btn btn-outline-light fw-semibold">
+                        <i class="fa-solid fa-cloud-arrow-up me-1"></i> Upload & Screen CVs
+                    </a>
+                    <a href="{{ url_for('universities') }}" class="btn btn-outline-light fw-semibold">
+                        <i class="fa-solid fa-school me-1"></i> University Ratings
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Section -->
+<div class="row g-4 mb-4">
+    <div class="col-12 col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100 bg-white">
+            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold mb-0"><i class="fa-solid fa-chart-pie text-primary me-2"></i> Employee Skills by Domain</h6>
+                <span class="badge bg-light text-muted border">Master Taxonomy</span>
+            </div>
+            <div class="card-body p-4">
+                <div style="height: 280px; position: relative;">
+                    <canvas id="skillsCategoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100 bg-white">
+            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold mb-0"><i class="fa-solid fa-chart-column text-info me-2"></i> Top Universities (Software & AI Tracks)</h6>
+                <span class="badge bg-light text-muted border">Program Ratings 1.0 - 5.0</span>
+            </div>
+            <div class="card-body p-4">
+                <div style="height: 280px; position: relative;">
+                    <canvas id="uniRatingChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Client Projects Requiring AI Allocation -->
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white">
+            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2 d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="fw-bold mb-1"><i class="fa-solid fa-list-check text-primary me-2"></i> Client Projects Requiring Allocation</h6>
+                    <small class="text-muted">Projects ready for data mining matching</small>
+                </div>
+                <a href="{{ url_for('projects') }}" class="btn btn-sm btn-outline-primary fw-medium">View All Projects</a>
+            </div>
+            <div class="card-body p-4 pt-2">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light small text-uppercase text-secondary">
+                            <tr>
+                                <th>Project Title</th>
+                                <th>Client</th>
+                                <th>Domain</th>
+                                <th>Budget</th>
+                                <th>Status</th>
+                                <th class="text-end">AI Match Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for proj in pending_projects_list %}
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-dark">{{ proj.project_title }}</div>
+                                    <small class="text-muted text-truncate d-inline-block" style="max-width: 320px;">{{ proj.description }}</small>
+                                </td>
+                                <td><span class="badge bg-light text-dark border">{{ proj.client_name }}</span></td>
+                                <td>
+                                    {% if proj.domain == 'AI' %}
+                                        <span class="badge bg-purple-subtle text-purple border border-purple-subtle">AI & ML</span>
+                                    {% elif proj.domain == 'IoT' %}
+                                        <span class="badge bg-info-subtle text-info border border-info-subtle">IoT & Robotics</span>
+                                    {% elif proj.domain == 'Embedded/Hardware' %}
+                                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle">Embedded/Hardware</span>
+                                    {% else %}
+                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Software</span>
+                                    {% endif %}
+                                </td>
+                                <td class="fw-semibold text-secondary">${{ "{:,.2f}".format(proj.budget) }}</td>
+                                <td>
+                                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1">
+                                        <i class="fa-solid fa-clock me-1"></i> Pending Staffing
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <a href="{{ url_for('project_match_view', project_id=proj.id) }}" class="btn btn-sm btn-primary shadow-sm fw-medium">
+                                        <i class="fa-solid fa-brain me-1"></i> Match Employees
+                                    </a>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">No pending projects. All projects are fully assigned!</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // 1. Skill Distribution Chart
+    const skillsCtx = document.getElementById('skillsCategoryChart').getContext('2d');
+    new Chart(skillsCtx, {
+        type: 'doughnut',
+        data: {
+            labels: {{ skill_chart_labels | tojson }},
+            datasets: [{
+                data: {{ skill_chart_values | tojson }},
+                backgroundColor: ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#ec4899'],
+                borderWidth: 2,
+                borderColor: '#ffffff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' }
+            },
+            cutout: '65%'
+        }
+    });
+
+    // 2. University Ratings Chart
+    const uniCtx = document.getElementById('uniRatingChart').getContext('2d');
+    new Chart(uniCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ uni_chart_labels | tojson }},
+            datasets: [
+                {
+                    label: 'Software Engineering',
+                    data: {{ uni_chart_se | tojson }},
+                    backgroundColor: '#4f46e5',
+                    borderRadius: 4
+                },
+                {
+                    label: 'AI & Data Science',
+                    data: {{ uni_chart_ai | tojson }},
+                    backgroundColor: '#06b6d4',
+                    borderRadius: 4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 5.0,
+                    ticks: { stepSize: 1.0 }
+                },
+                x: {
+                    ticks: {
+                        callback: function(value) {
+                            const label = this.getLabelForValue(value);
+                            return label.length > 15 ? label.substr(0, 15) + '...' : label;
+                        }
+                    }
+                }
+            },
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

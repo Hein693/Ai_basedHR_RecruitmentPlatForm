@@ -1,0 +1,45 @@
+id,university_id,engineering_track,program_rating,notable_labs_or_curriculum
+1,2,Software Engineering,4.6,High-performance computing lab
+2,2,Hardware/ECE,4.9,State-of-the-art VLSI and Microelectronics lab
+3,2,AI & Data Science,4.4,Applied Math & Machine Learning center
+4,2,IoT & Robotics,4.8,Mechatronics and Industrial Automation center
+5,3,Software Engineering,5.0,Software engineering center of excellence
+6,3,Hardware/ECE,3.8,Basic computer architecture labs
+7,3,AI & Data Science,4.9,High-performance Deep Learning cluster
+8,3,IoT & Robotics,4.3,Smart city sensor network testbed
+9,5,Software Engineering,4.8,Enterprise systems and database research group
+10,5,Hardware/ECE,3.5,Network hardware simulation lab
+11,5,AI & Data Science,4.7,Natural Language Processing lab for regional languages
+12,5,IoT & Robotics,4.1,Distributed IoT sensing lab
+13,8,Software Engineering,4.7,Curriculum modelled after IIIT Bangalore
+14,8,Hardware/ECE,4.5,Modern Embedded Systems and FPGA lab
+15,8,AI & Data Science,4.6,Data Analytics and Cloud Lab
+16,8,IoT & Robotics,4.6,Robotics & Autonomous systems lab
+17,4,Software Engineering,4.3,IT application center
+18,4,Hardware/ECE,4.7,Telecommunications & RF hardware testing facility
+19,4,AI & Data Science,4.0,Predictive maintenance algorithms lab
+20,4,IoT & Robotics,4.7,Robotics and Control Systems research lab
+21,1,Software Engineering,4.1,Practical software development unit
+22,1,Hardware/ECE,4.4,Electronic instrumentation laboratory
+23,1,AI & Data Science,3.8,Foundational data analysis coursework
+24,1,IoT & Robotics,4.3,Microcontroller & sensor fabrication lab
+25,6,Software Engineering,4.4,Web and mobile systems laboratory
+26,6,Hardware/ECE,3.6,Hardware fundamentals facility
+27,6,AI & Data Science,4.2,Agricultural data analytics unit
+28,6,IoT & Robotics,3.9,Agricultural IoT monitoring stations
+29,7,Software Engineering,3.9,Modern web application lab
+30,7,Hardware/ECE,4.2,Industrial electronics lab
+31,7,AI & Data Science,3.5,Basic machine learning curriculum
+32,7,IoT & Robotics,4.1,Automotive electronics and IoT lab
+33,9,Software Engineering,3.8,Computer network training center
+34,9,Hardware/ECE,4.3,Power electronics & circuit design lab
+35,9,AI & Data Science,3.4,Data processing fundamentals
+36,9,IoT & Robotics,4.0,Automation test benches
+37,10,Software Engineering,3.5,Online coding curriculum
+38,10,Hardware/ECE,2.8,Virtual simulator hardware lab
+39,10,AI & Data Science,3.6,Data science cloud sandbox
+40,10,IoT & Robotics,3.0,Remote embedded kits
+41,11,Software Engineering,4.85,Cyber security and enterprise software lab
+42,11,AI & Data Science,4.75,Applied machine intelligence and data analytics lab
+43,11,Hardware/ECE,4.6,Embedded microelectronics and digital signal processing
+44,11,IoT & Robotics,4.5,Smart sensor networks and robotics automation testbed

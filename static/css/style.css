@@ -1,0 +1,124 @@
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary-color: #64748b;
+    --sidebar-width: 260px;
+    --body-bg: #f8fafc;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--body-bg);
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+}
+
+.brand-icon-lg {
+    width: 56px;
+    height: 56px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
+}
+
+.avatar-sm {
+    width: 38px;
+    height: 38px;
+}
+
+.avatar-lg {
+    width: 64px;
+    height: 64px;
+}
+
+.sidebar .nav-link {
+    color: #475569;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.5rem;
+    transition: all 0.15s ease-in-out;
+}
+
+.sidebar .nav-link:hover {
+    color: var(--primary-color);
+    background-color: #f1f5f9;
+}
+
+.sidebar .nav-link.active {
+    color: var(--primary-color);
+    background-color: #e0e7ff;
+    font-weight: 600;
+}
+
+/* Metric Cards */
+.metric-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+.metric-icon {
+    width: 52px;
+    height: 52px;
+}
+
+/* Custom Purple Accent */
+.bg-purple-subtle {
+    background-color: #f3e8ff !important;
+}
+
+.text-purple {
+    color: #7e22ce !important;
+}
+
+.border-purple-subtle {
+    border-color: #e9d5ff !important;
+}
+
+/* Buttons and Badges */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.shadow-xs {
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Responsive Sidebar for Mobile */
+@media (max-width: 767.98px) {
+    #sidebar-wrapper {
+        margin-left: -260px;
+        position: fixed;
+        transition: margin 0.25s ease-out;
+    }
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: 0;
+    }
+}

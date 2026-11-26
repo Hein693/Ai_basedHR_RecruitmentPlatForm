@@ -1,0 +1,6 @@
+id,client_id,project_title,description,domain,budget,deadline,status,created_at
+1,1,AI Automated Fraud Detection Gateway,"Build a real-time banking transaction fraud detection microservice using PyTorch, machine learning, and low-latency FastAPI pipelines.",AI,45000.0,2026-12-30,Assigned,2026-10-11 14:21:44
+2,2,Autonomous Drone Fleet Navigation & Sensor Hub,"Develop onboard embedded telemetry, sensor interfacing, and ROS communication node for autonomous delivery drones.",IoT,60000.0,2027-02-15,Pending,2026-10-11 14:21:44
+3,3,Medical Imaging Diagnostic Analyzer,Deep learning computer vision system for screening MRI and X-Ray scans to assist radiologists with anomaly localization.,AI,80000.0,2027-01-20,Pending,2026-10-11 14:21:44
+4,4,Industrial Smart Metering IoT Gateway,Design low-power edge gateway transmitting electrical grid readings via MQTT and BLE using STM32/ESP32 microcontrollers.,Embedded/Hardware,35000.0,2026-11-30,Assigned,2026-10-11 14:21:44
+5,5,High-Throughput Global E-Commerce Storefront,"Redesign customer portal with responsive React/TypeScript frontend, microservices backend, and Kubernetes scaling.",Software,50000.0,2026-12-15,Assigned,2026-10-11 14:21:45

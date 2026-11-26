@@ -1,0 +1,23 @@
+Su Latt Htun
+Email: su.latt.htun@techmail.io
+Phone: +95 9 951 667788
+Location: Yangon, Myanmar
+Education:
+Bachelor of Computer Science (Software Engineering)
+University of Computer Studies, Yangon (UCSY)
+Graduation Year: 2024
+
+Professional Summary:
+Full-stack software developer with 2.5 years of experience building modern web applications, RESTful microservices, and reactive user interfaces. Skilled in JavaScript, TypeScript, Python backend services, and relational databases.
+
+Technical Skills:
+- Languages: JavaScript, TypeScript, Python, SQL / MySQL
+- Frontend Frameworks: React, HTML/CSS, TailwindCSS, Next.js
+- Backend & APIs: Node.js, Flask, FastAPI, REST APIs, GraphQL
+- Database & Cloud: PostgreSQL, MySQL, Docker, Git / CI/CD, AWS / Cloud
+
+Experience:
+Full Stack Developer at NexaTech:
+- Developed customer portal using React and TypeScript, improving page load performance by 40%.
+- Designed authenticated RESTful microservices in Python Flask with MySQL connection pooling.
+- Configured automated CI/CD deployment pipelines using Docker containers on AWS.

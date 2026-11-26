@@ -1,0 +1,4 @@
+id,title,department,required_skills,min_experience,target_discipline,is_active,created_at
+1,AI & Machine Learning Engineer,AI / R&D,"Python, PyTorch, Machine Learning, Deep Learning, Scikit-Learn, Pandas / NumPy, Natural Language Processing",2.0,AI & Data Science,1,2026-10-11 14:21:45
+2,Embedded Firmware & IoT Developer,Hardware & Embedded,"Embedded C/C++, Microcontrollers (STM32/ESP32), IoT Protocols (MQTT/CoAP), Sensor Interfacing, PCB Design",1.5,IoT & Robotics,1,2026-10-11 14:21:45
+3,Full-Stack Software Engineer,Software Engineering,"Python, React, JavaScript, TypeScript, SQL / MySQL, REST APIs, Docker, Git / CI/CD",2.0,Software Engineering,1,2026-10-11 14:21:45
